@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8f1f1f" />
+  <title>HSK Master Pro</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="petals" aria-hidden="true"></div>
+  <div class="app-shell">
+    <section id="authScreen" class="screen active">
+      <div class="auth-stage">
+        <div class="auth-brand panel glass">
+          <div class="seal">汉</div>
+          <div class="brand-block">
+            <div class="logo-title">HSK Master Pro</div>
+            <div class="logo-sub">HSK1 trải nghiệm thực tế</div>
+          </div>
+        </div>
+
+        <div class="auth-panel panel large">
+          <div class="panel-header center">
+            <h1 id="authTitle">Đăng nhập</h1>
+            <p>Đăng nhập hoặc đăng ký để bắt đầu học.</p>
+          </div>
+
+          <div class="tabs compact">
+            <button class="tab active" data-auth-tab="login">Đăng nhập</button>
+            <button class="tab" data-auth-tab="register">Đăng ký</button>
+          </div>
+
+          <form id="loginForm" class="stack gap-md" autocomplete="on">
+            <label>
+              <span>Tài khoản</span>
+              <input name="username" placeholder="Nhập tài khoản" required autocapitalize="none" autocomplete="username" spellcheck="false" enterkeyhint="next" />
+            </label>
+            <label>
+              <span>Mật khẩu</span>
+              <input type="password" name="password" placeholder="Nhập mật khẩu" required autocomplete="current-password" spellcheck="false" enterkeyhint="go" />
+            </label>
+            <button class="btn btn-primary btn-xl" type="submit">Đăng nhập</button>
+            <button type="button" id="forgotBtn" class="btn btn-link">Quên mật khẩu?</button>
+          </form>
+
+          <form id="registerForm" class="stack gap-md hidden" autocomplete="on">
+            <label>
+              <span>Họ tên</span>
+              <input name="fullName" placeholder="Nhập họ tên" required autocomplete="name" enterkeyhint="next" />
+            </label>
+            <label>
+              <span>Tài khoản</span>
+              <input name="username" placeholder="Tạo tài khoản" required autocapitalize="none" autocomplete="username" spellcheck="false" enterkeyhint="next" />
+            </label>
+            <label>
+              <span>Mật khẩu</span>
+              <input type="password" name="password" placeholder="Tạo mật khẩu" required autocomplete="new-password" spellcheck="false" enterkeyhint="done" />
+            </label>
+            <button class="btn btn-primary btn-xl" type="submit">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="appScreen" class="screen">
+      <header class="topbar panel glass">
+        <div>
+          <div class="logo-mini">HSK Master Pro</div>
+          <div class="subline" id="welcomeText">Xin chào</div>
+        </div>
+        <div class="top-actions">
+          <button id="adminBtn" class="btn btn-gold hidden">Admin</button>
+          <button id="logoutBtn" class="btn btn-outline">Đăng xuất</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar panel glass">
+          <h3>Cấp độ học</h3>
+          <div class="level-list" id="levelList"></div>
+          <div class="premium-card">
+            <div class="premium-title">Premium</div>
+            <p>HSK2 đến HSK9 sẽ mở khi build full gói Premium.</p>
+          </div>
+          <div class="panel soft">
+            <h4>Tiến độ HSK1</h4>
+            <div class="progress"><div id="globalProgressBar"></div></div>
+            <div id="globalProgressText" class="muted">0%</div>
+          </div>
+        </aside>
+
+        <section class="content panel glass">
+          <div class="content-header">
+            <div>
+              <div class="kicker">HSK1 Free</div>
+              <h2 id="contentTitle">Menu học tập</h2>
+            </div>
+            <button id="resetDemoBtn" class="btn btn-outline">Reset demo</button>
+          </div>
+
+          <div id="homeView" class="view active">
+            <div class="menu-grid">
+              <button class="menu-card" data-view="typingView"><span>⌨️</span><strong>Luyện Gõ</strong><small>Gõ lại Hán tự</small></button>
+              <button class="menu-card" data-view="flashcardView"><span>🀄</span><strong>Flashcard</strong><small>Thẻ Hán tự + pinyin + nghĩa</small></button>
+              <button class="menu-card" data-view="vocabReactionView"><span>⏱️</span><strong>Phản xạ từ vựng</strong><small>Đếm ngược rồi hiện đáp án</small></button>
+              <button class="menu-card" data-view="sentenceReactionView"><span>💬</span><strong>Phản xạ câu</strong><small>Mẫu câu giao tiếp HSK1</small></button>
+              <button class="menu-card" data-view="dialogueView"><span>🎙️</span><strong>Hội thoại</strong><small>Nam - nữ đối thoại</small></button>
+              <button class="menu-card" data-view="exerciseView"><span>📝</span><strong>Bài tập</strong><small>Trắc nghiệm ngẫu nhiên</small></button>
+            </div>
+            <div class="dashboard-grid">
+              <div class="dash-card"><div class="dash-label">Từ vựng demo</div><div class="dash-value">10</div></div>
+              <div class="dash-card"><div class="dash-label">Mẫu câu</div><div class="dash-value">6</div></div>
+              <div class="dash-card"><div class="dash-label">Hội thoại</div><div class="dash-value">1 chủ đề</div></div>
+              <div class="dash-card"><div class="dash-label">Lịch sử</div><div class="dash-value" id="historyCount">0</div></div>
+            </div>
+            <div class="panel soft">
+              <h3>Lịch sử học gần đây</h3>
+              <div id="historyList" class="history-list"></div>
+            </div>
+          </div>
+
+          <div id="typingView" class="view">
+            <div class="view-head">
+              <button class="btn btn-outline back-btn">← Quay lại</button>
+              <h3>Luyện Gõ HSK1</h3>
+            </div>
+            <div class="toolbar">
+              <label><input type="checkbox" id="toggleHanzi" checked> Hiện Hán tự</label>
+              <label><input type="checkbox" id="togglePinyin" checked> Hiện Pinyin</label>
+              <button id="resetTypingBtn" class="btn btn-outline">Reset ô luyện gõ</button>
+            </div>
+            <div class="progress slim"><div id="typingProgressBar"></div></div>
+            <div class="muted" id="typingProgressText">0%</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Hán Tự</th>
+                    <th>Pinyin</th>
+                    <th>Luyện Gõ</th>
+                    <th>Kết Quả</th>
+                    <th>Đèn Báo</th>
+                  </tr>
+                </thead>
+                <tbody id="typingBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="flashcardView" class="view">
+            <div class="view-head"><button class="btn btn-outline back-btn">← Quay lại</button><h3>Flashcard HSK1</h3></div>
+            <div class="flashcard-stage">
+              <button id="prevFlashcard" class="btn btn-outline">←</button>
+              <div class="flashcard" id="flashcard">
+                <div class="flash-hanzi" id="flashHanzi">你好</div>
+                <div class="flash-pinyin" id="flashPinyin">nǐ hǎo</div>
+                <div class="flash-meaning" id="flashMeaning">xin chào</div>
+                <div class="flash-example" id="flashExample">你好！很高兴认识你。</div>
+              </div>
+              <button id="nextFlashcard" class="btn btn-outline">→</button>
+            </div>
+            <div class="center gap-row mt-md">
+              <button id="markRemembered" class="btn btn-primary">Đã nhớ</button>
+              <button id="markReview" class="btn btn-outline">Học lại</button>
+              <button id="speakFlashcard" class="btn btn-gold">Phát âm</button>
+            </div>
+          </div>
+
+          <div id="vocabReactionView" class="view">
+            <div class="view-head"><button class="btn btn-outline back-btn">← Quay lại</button><h3>Phản xạ từ vựng</h3></div>
+            <div class="reaction-card panel inner">
+              <div class="reaction-count" id="vocabCountdown">3</div>
+              <div class="reaction-meaning" id="vocabMeaning">xin chào</div>
+              <div class="reaction-answer hidden" id="vocabAnswer">
+                <div class="flash-hanzi" id="vocabHanzi">你好</div>
+                <div class="flash-pinyin" id="vocabPinyin">nǐ hǎo</div>
+              </div>
+              <div class="center gap-row mt-md">
+                <button id="startVocabReaction" class="btn btn-primary">Bắt đầu</button>
+                <button id="nextVocabReaction" class="btn btn-outline">Chuyển câu</button>
+                <button id="speakVocabReaction" class="btn btn-gold">Nghe lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sentenceReactionView" class="view">
+            <div class="view-head"><button class="btn btn-outline back-btn">← Quay lại</button><h3>Phản xạ câu giao tiếp</h3></div>
+            <div class="reaction-card panel inner">
+              <div class="reaction-count" id="sentenceCountdown">3</div>
+              <div class="reaction-meaning" id="sentenceMeaning">Bạn khỏe không?</div>
+              <div class="reaction-answer hidden" id="sentenceAnswer">
+                <div class="sentence-hanzi" id="sentenceHanzi">你好吗？</div>
+                <div class="flash-pinyin" id="sentencePinyin">nǐ hǎo ma?</div>
+              </div>
+              <div class="center gap-row mt-md">
+                <button id="startSentenceReaction" class="btn btn-primary">Bắt đầu</button>
+                <button id="nextSentenceReaction" class="btn btn-outline">Chuyển câu</button>
+                <button id="speakSentenceReaction" class="btn btn-gold">Nghe lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dialogueView" class="view">
+            <div class="view-head"><button class="btn btn-outline back-btn">← Quay lại</button><h3>Hội thoại HSK1 - Làm quen</h3></div>
+            <div class="center gap-row mb-md">
+              <button id="autoplayDialogue" class="btn btn-primary">Tự động hội thoại</button>
+              <button id="stopDialogue" class="btn btn-outline">Dừng</button>
+            </div>
+            <div id="dialogueList" class="dialogue-list"></div>
+          </div>
+
+          <div id="exerciseView" class="view">
+            <div class="view-head"><button class="btn btn-outline back-btn">← Quay lại</button><h3>Bài tập HSK1</h3></div>
+            <div class="exercise-box panel inner">
+              <div class="exercise-question" id="exerciseQuestion"></div>
+              <div id="exerciseOptions" class="exercise-options"></div>
+              <div class="center gap-row mt-md">
+                <button id="submitExercise" class="btn btn-primary">Nộp bài</button>
+                <button id="nextExercise" class="btn btn-outline">Câu khác</button>
+              </div>
+              <div id="exerciseResult" class="result-box"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <section id="adminScreen" class="screen">
+      <header class="topbar panel glass">
+        <div>
+          <div class="logo-mini">HSK Master Pro - Admin</div>
+          <div class="subline">Quản lý tài khoản và ghi chú hệ thống</div>
+        </div>
+        <div class="top-actions">
+          <button id="backAppBtn" class="btn btn-outline">Về app</button>
+        </div>
+      </header>
+      <main class="layout admin-layout">
+        <section class="panel glass">
+          <div class="content-header">
+            <div>
+              <div class="kicker">Admin Panel</div>
+              <h2>Danh sách user</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Họ tên</th>
+                  <th>Role</th>
+                  <th>Ngày đăng ký</th>
+                  <th>Truy cập gần nhất</th>
+                  <th>Trạng thái</th>
+                  <th>Premium</th>
+                </tr>
+              </thead>
+              <tbody id="adminUserTable"></tbody>
+            </table>
+          </div>
+        </section>
+        <aside class="panel glass">
+          <div class="content-header">
+            <div>
+              <div class="kicker">Ghi chú nội bộ</div>
+              <h2>Thông tin chỉ admin thấy</h2>
+            </div>
+          </div>
+          <div class="admin-note-list">
+            <div class="admin-note">Tài khoản test học viên: <code>demo</code> / <code>123456</code></div>
+            <div class="admin-note">Tài khoản test admin: <code>admin</code> / <code>admin123</code></div>
+            <div class="admin-note">Quên mật khẩu: admin cấp lại thủ công.</div>
+            <div class="admin-note">Lỗi mất bàn phím/con trỏ ở luyện gõ đã được fix bằng cập nhật hàng tại chỗ, không render lại toàn bảng.</div>
+          </div>
+        </aside>
+      </main>
+    </section>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card panel large">
+      <h3 id="modalTitle">Thông báo</h3>
+      <p id="modalText"></p>
+      <div class="center mt-md"><button id="modalClose" class="btn btn-primary">Đã hiểu</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
